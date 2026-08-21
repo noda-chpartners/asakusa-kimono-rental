@@ -1,0 +1,19 @@
+{
+  "name": "asakusa-saikoo-kimono-rental",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/astro.mjs dev",
+    "build": "node scripts/astro.mjs build",
+    "preview": "node scripts/astro.mjs preview",
+    "astro": "node scripts/astro.mjs"
+  },
+  "dependencies": {
+    "astro": "latest",
+    "gsap": "latest",
+    "lenis": "latest",
+    "sass": "latest",
+    "simple-icons": "latest"
+  }
+}

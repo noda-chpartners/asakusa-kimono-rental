@@ -1,0 +1,57 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { siteContent } from '../content/siteContent';
+---
+
+<section class="access section-space" id="access" aria-labelledby="access-title">
+  <div class="container access__layout">
+    <div class="access__aside">
+      <div id="access-title">
+        <SectionHeading eyebrow="ACCESS" titleLines={['浅草で、', 'お待ちしています。']} />
+      </div>
+      <p class="access__name">ASAKUSA SAIKOO<br class="access__name-break" /> KIMONO RENTAL</p>
+    </div>
+
+    <div class="access__content" data-reveal>
+      <dl class="access__details">
+        <div class="access-row">
+          <dt class="access-row__label">ADDRESS</dt>
+          <dd class="access-row__value">{siteContent.business.address}</dd>
+        </div>
+        <div class="access-row">
+          <dt class="access-row__label">STATION</dt>
+          <dd class="access-row__value">{siteContent.business.station}</dd>
+        </div>
+        <div class="access-row">
+          <dt class="access-row__label">OPEN</dt>
+          <dd class="access-row__value">
+            <ul class="hours-list">
+              {siteContent.business.hours.map((item) => (
+                <li class="hours-list__item"><span>{item.label}</span><span>{item.value}</span></li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+        <div class="access-row">
+          <dt class="access-row__label">CLOSED</dt>
+          <dd class="access-row__value">{siteContent.business.closed}</dd>
+        </div>
+        <div class="access-row">
+          <dt class="access-row__label">TEL</dt>
+          <dd class="access-row__value">
+            <a class="access-row__link" href={siteContent.business.phoneLink}>{siteContent.business.phoneDisplay}</a>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="access__actions">
+        <a class="button button--accent" href={siteContent.mapUrl} target="_blank" rel="noreferrer">
+          <span>Google Mapで見る</span><span class="button__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="button button--outline" href={siteContent.social.instagram.href} target="_blank" rel="noreferrer">
+          <span>Instagramを見る</span><span class="button__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

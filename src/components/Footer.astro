@@ -1,0 +1,32 @@
+---
+import BrandIcon from './BrandIcon.astro';
+import { siteContent } from '../content/siteContent';
+
+const socials = Object.entries(siteContent.social) as [keyof typeof siteContent.social, (typeof siteContent.social)[keyof typeof siteContent.social]][];
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <p class="footer-brand__eyebrow">KIMONO RENTAL IN ASAKUSA</p>
+        <p class="footer-brand__name">SAIKOO<br />KIMONO</p>
+      </div>
+      <ul class="social-list" aria-label="公式SNS">
+        {socials.map(([name, social]) => (
+          <li class="social-list__item">
+            <a class="social-link" href={social.href} target="_blank" rel="noreferrer">
+              <BrandIcon name={name} />
+              <span>{social.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-bottom__copy">© ASAKUSA SAIKOO KIMONO RENTAL</p>
+      <a class="footer-bottom__back" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,15 @@
+---
+import { siInstagram, siTiktok } from 'simple-icons';
+import type { SocialIconName } from '../content/siteContent';
+
+interface Props {
+  name: SocialIconName;
+}
+
+const { name } = Astro.props;
+const icon = name === 'instagram' ? siInstagram : siTiktok;
+---
+
+<svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <path d={icon.path}></path>
+</svg>

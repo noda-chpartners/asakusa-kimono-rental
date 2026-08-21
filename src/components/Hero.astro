@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/images/hero-asakusa.png';
+import { siteContent } from '../content/siteContent';
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__media" aria-hidden="true">
+    <Image
+      class="hero__image"
+      src={heroImage}
+      alt=""
+      widths={[640, 960, 1280, 1600, 1920]}
+      sizes="100vw"
+      format="webp"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero__shade"></div>
+  </div>
+
+  <div class="hero__inner">
+    <div class="hero__content">
+      <p class="hero__eyebrow" data-hero-item>{siteContent.hero.eyebrow}</p>
+      <h1 class="hero__title" id="hero-title" data-hero-item>
+        {siteContent.hero.titleLines.map((line) => <span class="title-line">{line}</span>)}
+      </h1>
+      <p class="hero__lead" data-hero-item>{siteContent.hero.lead}</p>
+      <div class="hero__actions" data-hero-item>
+        <a class="button button--light" href="#plans">
+          <span>着物プランを見る</span><span class="button__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="button button--accent" href={siteContent.business.phoneLink}>
+          <span>電話で問い合わせる</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">
+      <span>SCROLL</span>
+      <span class="hero__scroll-line"></span>
+    </div>
+  </div>
+</section>

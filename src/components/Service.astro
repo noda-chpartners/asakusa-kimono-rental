@@ -1,0 +1,38 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { siteContent } from '../content/siteContent';
+
+const marqueeItems = [...siteContent.services, ...siteContent.services];
+---
+
+<section class="service section-space" id="service" aria-labelledby="service-title">
+  <div class="service__decor" aria-hidden="true"></div>
+  <div class="container service__layout">
+    <div class="service__copy">
+      <div id="service-title">
+        <SectionHeading eyebrow="SERVICE" titleLines={['着物の一日を、', 'もっと楽しむ。']} />
+      </div>
+      <p class="service__lead" data-reveal>
+        着付けだけでなく、ヘアセットや撮影も。浅草で過ごす一日を、自分らしく楽しむためのサービスをご用意しています。
+      </p>
+    </div>
+
+    <ul class="service-list">
+      {siteContent.services.map((service, index) => (
+        <li class="service-list__item" data-reveal>
+          <span class="service-list__number">0{index + 1}</span>
+          <h3 class="service-list__title">{service}</h3>
+          <span class="service-list__mark" aria-hidden="true">＋</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {marqueeItems.map((item) => (
+        <span class="marquee__item"><span>{item}</span><span class="marquee__dot"></span></span>
+      ))}
+    </div>
+  </div>
+</section>

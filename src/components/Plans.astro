@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import laceImage from '../assets/images/plan-lace.png';
+import coupleImage from '../assets/images/plan-couple.png';
+import yukataImage from '../assets/images/plan-yukata.png';
+import SectionHeading from './SectionHeading.astro';
+import { siteContent } from '../content/siteContent';
+
+const imageMap = {
+  lace: laceImage,
+  couple: coupleImage,
+  yukata: yukataImage
+};
+---
+
+<section class="plans section-space" id="plans" aria-labelledby="plans-title">
+  <div class="container">
+    <div class="plans__header">
+      <div id="plans-title">
+        <SectionHeading eyebrow="POPULAR PLANS" titleLines={['好きな一着で、', '浅草を歩く。']} />
+      </div>
+      <p class="plans__intro" data-reveal>
+        レース着物、カップル着物、浴衣プランから、気分に合う着物をお選びいただけます。
+      </p>
+    </div>
+
+    <div class="plan-grid">
+      {siteContent.plans.map((plan) => (
+        <article class="plan-card" data-card>
+          <div class="plan-card__media">
+            <Image
+              class="plan-card__image"
+              src={imageMap[plan.imageKey]}
+              alt={`${plan.title}のイメージ`}
+              widths={[420, 640, 820]}
+              sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1040px) 45vw, 30vw"
+              format="webp"
+              loading="lazy"
+            />
+            <span class="plan-card__number">{plan.number}</span>
+          </div>
+          <div class="plan-card__body">
+            <h3 class="plan-card__title">{plan.title}</h3>
+            <p class="plan-card__english">{plan.english}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

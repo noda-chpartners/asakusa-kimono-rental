@@ -1,0 +1,58 @@
+---
+import { siteContent } from '../content/siteContent';
+---
+
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="wordmark" href="#top" aria-label={`${siteContent.business.name} トップへ`}>
+      <span class="wordmark__main">SAIKOO KIMONO</span>
+      <span class="wordmark__sub">ASAKUSA KIMONO RENTAL</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="メインナビゲーション">
+      <ul class="desktop-nav__list">
+        {siteContent.navigation.map((item) => (
+          <li class="desktop-nav__item"><a class="nav-link" href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a class="header-phone" href={siteContent.business.phoneLink}>
+        <span class="header-phone__label">TEL</span>
+        <span class="header-phone__number">{siteContent.business.phoneDisplay}</span>
+      </a>
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="visually-hidden">メニューを開く</span>
+      <span class="menu-toggle__lines" aria-hidden="true">
+        <span class="menu-toggle__line menu-toggle__line--top"></span>
+        <span class="menu-toggle__line menu-toggle__line--bottom"></span>
+      </span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
+    <div class="mobile-menu__inner">
+      <nav aria-label="モバイルナビゲーション">
+        <ul class="mobile-menu__list">
+          {siteContent.navigation.map((item, index) => (
+            <li class="mobile-menu__item">
+              <a class="mobile-menu__link" href={item.href} data-menu-link>
+                <span>{item.label}</span>
+                <span class="mobile-menu__index">0{index + 1}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="mobile-menu__footer">
+        <a class="mobile-menu__phone" href={siteContent.business.phoneLink}>{siteContent.business.phoneDisplay}</a>
+        <p class="mobile-menu__hours">OPEN 8:00–20:00 / CLOSED なし</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { initMobileMenu } from '../scripts/mobileMenu';
+  initMobileMenu();
+</script>

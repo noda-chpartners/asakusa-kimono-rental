@@ -1,0 +1,15 @@
+@mixin media-tablet {
+  @media (max-width: 1040px) {
+    @content;
+  }
+}
+
+@mixin media-mobile {
+  @media (max-width: 760px) {
+    @content;
+  }
+}
+
+@mixin hairline($color: var(--color-line)) {
+  border: 1px solid $color;
+}
